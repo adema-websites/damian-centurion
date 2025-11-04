@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CV - Alejandro Damián Centurión</title>
+
+    <style>
+        /* 1. Reset y Configuración Global */
+        :root {
+            --color-primario: #0d47a1; /* Azul oscuro profesional */
+            --color-secundario: #1976d2; /* Azul medio */
+            --color-texto: #333;
+            --color-fondo: #f4f7f6;
+            --color-blanco: #ffffff;
+            --sombra-suave: 0 4px 15px rgba(0, 0, 0, 0.08);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--color-fondo);
+            color: var(--color-texto);
+            line-height: 1.6;
+        }
+
+        /* 2. Contenedor Principal del CV */
+        .cv-container {
+            max-width: 900px;
+            margin: 20px auto;
+            background-color: var(--color-blanco);
+            border-radius: 8px;
+            box-shadow: var(--sombra-suave);
+            overflow: hidden; /* Para contener los bordes redondeados */
+        }
+
+        /* 3. Encabezado del CV (Datos principales) */
+        .cv-header {
+            background-color: var(--color-primario);
+            color: var(--color-blanco);
+            padding: 25px 30px;
+            text-align: center;
+        }
+
+        /* Foto de perfil */
+        .foto-perfil {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin: 0 auto 15px auto;
+            border: 3px solid var(--color-secundario);
+            display: block;
+        }
+
+        .cv-header h1 {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+
+        .cv-header h2 {
+            font-size: 1.1rem;
+            font-weight: 300;
+            color: rgba(255, 255, 255, 0.85);
+        }
+
+        /* 4. Cuerpo del CV (Dos columnas en desktop) */
+        .cv-body {
+            display: flex;
+            flex-direction: column; /* Mobile-first: apilado */
+        }
+
+        /* 5. Barra Lateral (Contacto, Perfil) */
+        .cv-sidebar {
+            flex-basis: 35%; /* Ancho en desktop */
+            background-color: #fdfdfd;
+            padding: 20px;
+            border-right: 1px solid #e0e0e0;
+        }
+        
+        .cv-sidebar h3 {
+            color: var(--color-primario);
+            border-bottom: 2px solid var(--color-secundario);
+            padding-bottom: 6px;
+            margin-bottom: 12px;
+            font-size: 1.1rem;
+        }
+
+        .cv-sidebar ul {
+            list-style: none;
+        }
+
+        .cv-sidebar li {
+            margin-bottom: 6px;
+            display: flex;
+            align-items: center;
+        }
+        
+        /* Íconos SVG simples para la barra lateral */
+        .cv-sidebar li svg {
+            width: 18px;
+            height: 18px;
+            fill: var(--color-secundario);
+            margin-right: 10px;
+            flex-shrink: 0;
+        }
+
+        .cv-sidebar p {
+            font-size: 0.85rem;
+            line-height: 1.4;
+        }
+
+        /* 6. Contenido Principal (Experiencia, Educación) */
+        .cv-main-content {
+            flex-basis: 65%; /* Ancho en desktop */
+            padding: 20px;
+        }
+        
+        .cv-main-content h3 {
+            color: var(--color-primario);
+            border-bottom: 2px solid var(--color-secundario);
+            padding-bottom: 6px;
+            margin-bottom: 15px;
+            font-size: 1.1rem;
+        }
+
+        .job, .education {
+            margin-bottom: 18px;
+        }
+
+        .job h4, .education h4 {
+            font-size: 1rem;
+            font-weight: 600;
+            color: var(--color-texto);
+        }
+
+        .job .date, .education .date {
+            font-size: 0.85rem;
+            font-weight: 500;
+            color: var(--color-secundario);
+            margin-bottom: 8px;
+        }
+
+        .job ul, .education ul {
+            list-style-type: disc;
+            padding-left: 18px;
+            font-size: 0.85rem;
+        }
+
+        .job li {
+            margin-bottom: 5px;
+        }
+
+        /* 7. Contenedor de Acciones (Botón y QR) */
+        .actions-container {
+            max-width: 900px;
+            margin: 20px auto;
+            padding: 25px;
+            background-color: var(--color-blanco);
+            border-radius: 8px;
+            box-shadow: var(--sombra-suave);
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .download-button {
+            background-color: var(--color-secundario);
+            color: var(--color-blanco);
+            border: none;
+            padding: 15px 25px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background-color 0.3s ease, transform 0.2s ease;
+        }
+
+        .download-button:hover {
+            background-color: var(--color-primario);
+            transform: translateY(-2px);
+        }
+
+        .qr-container p {
+            font-weight: 500;
+            margin-bottom: 10px;
+        }
+
+        .qr-container img {
+            border: 5px solid var(--color-blanco);
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            border-radius: 4px;
+        }
+
+        /* Botón de WhatsApp para móviles */
+        .whatsapp-button {
+            background-color: #25d366; /* Color verde de WhatsApp */
+            color: var(--color-blanco);
+            border: none;
+            padding: 15px 25px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background-color 0.3s ease, transform 0.2s ease;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .whatsapp-button:hover {
+            background-color: #128c7e; /* Verde más oscuro */
+            transform: translateY(-2px);
+        }
+
+        /* Por defecto, mostrar QR y ocultar botón */
+        .qr-container {
+            display: block;
+        }
+
+        .whatsapp-mobile {
+            display: none;
+        }
+
+        /* 8. Media Queries (Diseño Responsivo) */
+        
+        /* Para móviles: ocultar QR y mostrar botón de WhatsApp */
+        @media (max-width: 767px) {
+            .qr-container {
+                display: none;
+            }
+
+            .whatsapp-mobile {
+                display: block;
+                text-align: center;
+            }
+        }
+        
+        /* Para tablets y desktops pequeñas */
+        @media (min-width: 768px) {
+            .cv-body {
+                flex-direction: row; /* Columnas lado a lado */
+            }
+
+            .actions-container {
+                flex-direction: row; /* Botón y QR lado a lado */
+                justify-content: space-around;
+                align-items: center;
+            }
+
+            /* Asegurar que en desktop se muestre QR */
+            .qr-container {
+                display: block;
+            }
+
+            .whatsapp-mobile {
+                display: none;
+            }
+        }
+
+        /* 9. Estilos de Impresión */
+        @media print {
+            body {
+                background-color: var(--color-blanco);
+                font-size: 12px;
+                line-height: 1.3;
+            }
+            
+            /* Ocultar el contenedor de acciones al imprimir */
+            .actions-container {
+                display: none;
+            }
+
+            /* Ocultar elementos de contacto móvil al imprimir */
+            .whatsapp-mobile {
+                display: none;
+            }
+
+            /* Quitar sombras y márgenes del CV para que ocupe la hoja */
+            .cv-container {
+                box-shadow: none;
+                margin: 0;
+                max-width: 100%;
+                border-radius: 0;
+                page-break-inside: avoid;
+            }
+            
+            /* Ajustar header para impresión compacta */
+            .cv-header {
+                background-color: var(--color-blanco) !important;
+                color: #000 !important;
+                padding: 15px 20px !important;
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+
+            .cv-header h1 {
+                font-size: 1.5rem !important;
+                margin-bottom: 3px !important;
+            }
+
+            .cv-header h2 {
+                color: #333 !important;
+                font-size: 0.9rem !important;
+            }
+            
+            .foto-perfil {
+                width: 70px !important;
+                height: 70px !important;
+                border-color: #000 !important;
+                margin-bottom: 10px !important;
+            }
+
+            /* Ajustar sidebar para impresión */
+            .cv-sidebar {
+                border-right: none;
+                background-color: var(--color-blanco) !important;
+                padding: 15px !important;
+            }
+
+            .cv-main-content {
+                padding: 15px !important;
+            }
+            
+            .cv-sidebar h3, .cv-main-content h3 {
+                color: #000 !important;
+                border-bottom: 1px solid #000 !important;
+                font-size: 0.9rem !important;
+                margin-bottom: 8px !important;
+                padding-bottom: 3px !important;
+            }
+
+            .cv-sidebar p {
+                font-size: 0.7rem !important;
+                line-height: 1.2 !important;
+            }
+
+            .cv-sidebar li {
+                margin-bottom: 3px !important;
+                font-size: 0.7rem !important;
+            }
+
+            .job, .education {
+                margin-bottom: 12px !important;
+                page-break-inside: avoid;
+            }
+
+            .job h4, .education h4 {
+                font-size: 0.8rem !important;
+                margin-bottom: 2px !important;
+            }
+
+            .job .date, .education .date {
+                font-size: 0.7rem !important;
+                margin-bottom: 4px !important;
+            }
+
+            .job ul, .education ul {
+                font-size: 0.7rem !important;
+                padding-left: 12px !important;
+                margin-bottom: 0 !important;
+            }
+
+            .job li {
+                margin-bottom: 2px !important;
+                line-height: 1.2 !important;
+            }
+
+            .cv-sidebar li svg {
+                fill: #000 !important;
+                width: 12px !important;
+                height: 12px !important;
+            }
+
+            /* Forzar altura máxima para ajustar en una página */
+            .cv-container {
+                max-height: 100vh;
+                overflow: hidden;
+            }
+        }
+
+    </style>
+</head>
+<body>
+
+    <header class="actions-container">
+        
+        <button id="download-pdf" class="download-button">
+            Descargar CV en PDF
+        </button>
+
+        <div class="qr-container">
+            <p>¡Contáctame por WhatsApp!</p>
+            <img src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=https://wa.me/5491126789566" 
+                 alt="Código QR para contactar por WhatsApp">
+        </div>
+
+        <div class="whatsapp-mobile">
+            <p>¡Contáctame directamente!</p>
+            <a href="https://wa.me/5491126789566" class="whatsapp-button" target="_blank">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893A11.821 11.821 0 0020.885 3.488"/>
+                </svg>
+                Abrir WhatsApp
+            </a>
+        </div>
+
+    </header>
+
+    <main id="cv-content" class="cv-container">
+
+        <header class="cv-header">
+            <img src="perfil.png" alt="Foto de Alejandro Damián Centurión" class="foto-perfil">
+            <h1>Alejandro Damián Centurión</h1>
+            <h2>Vendedor Especializado en Electrodomésticos y Tecnología</h2>
+        </header>
+
+        <div class="cv-body">
+
+            <aside class="cv-sidebar">
+                <section>
+                    <h3>Datos Personales</h3>
+                    <ul>
+                        <li>
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>
+                            Alejandro Damián Centurión
+                        </li>
+                        <li>
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 14H4V8l8 5 8-5v10zm-8-7L4 6h16l-8 5z"/></svg>
+                            <strong>centuriondamian37@gmail.com</strong>
+                        </li>
+                        <li>
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.24.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>
+                            11 2678-9566
+                        </li>
+                        <li>
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+                            Monte Grande (CP 1842)
+                        </li>
+                         <li>
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9 11H7v2h2v-2zm4 0h-2v2h2v-2zm4 0h-2v2h2v-2zm2-7h-1V2h-2v2H8V2H6v2H5c-1.11 0-1.99.9-1.99 2L3 20c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 16H5V9h14v11z"/></svg>
+                            Nacimiento: 05/12/1979
+                        </li>
+                    </ul>
+                </section>
+
+                <section>
+                    <h3>Perfil Profesional</h3>
+                    <p>
+                        Con más de 23 años de trayectoria, la venta de electrodomésticos y tecnología es mi pasión y mi especialidad. Durante 19 años en Megatone, tuve el honor de alcanzar consistentemente los primeros puestos en ventas a nivel nacional y regional, gracias a un enfoque genuino en el cliente.
+                        <br><br>  
+                        Mi experiencia abarca desde el asesoramiento detallado y la gestión de créditos, hasta el manejo de caja y la resolución efectiva de necesidades. Soy un profesional dedicado, enfocado en generar confianza y en asegurar la satisfacción total de cada persona, contribuyendo siempre al crecimiento y éxito de la empresa.
+                    </p>
+                </section>
+            </aside>
+
+            <main class="cv-main-content">
+                <section>
+                    <h3>Experiencia Laboral</h3>
+
+                    <article class="job">
+                        <h4>Vendedor Senior / Encargado de Salón</h4>
+                        <div class="date">
+                            <strong>Electrónica Megatone S.R.L.</strong> | Junio 2006 – Octubre 2025
+                        </div>
+                        <ul>
+                            <li>Asesoramiento y venta de línea blanca, línea marrón, electrónica y tecnología.</li>
+                            <li>Gestión integral de la atención al cliente, fidelización y resolución de reclamos.</li>
+                            <li>Manejo de caja, cobro a clientes (efectivo, tarjetas) y cierre de operaciones.</li>
+                            <li>Ofrecimiento, armado y seguimiento de créditos personales y planes de financiación.</li>
+                            <li>Cumplimiento de objetivos de venta personales y grupales.</li>
+                            <li>Colaboración en control de stock y reposición de mercadería.</li>
+                        </ul>
+                    </article>
+
+                    <article class="job">
+                        <h4>Vendedor de Electrodomésticos</h4>
+                        <div class="date">
+                            <strong>Coto C.I.C.S.A.</strong> | 2002 – 2006
+                        </div>
+                        <ul>
+                            <li>Venta y asesoramiento personalizado en el sector de electrodomésticos.</li>
+                            <li>Gestión y otorgamiento de los créditos de la casa.</li>
+                            <li>Operaciones de caja y cierre de ventas.</li>
+                        </ul>
+                    </article>
+                </section>
+
+                <section>
+                    <h3>Formación Académica</h3>
+                    
+                    <article class="education">
+                        <h4>Contador Público (Incompleto - 4 años cursados)</h4>
+                        <div class="date">
+                            <strong>Universidad Nacional de Lomas de Zamora</strong>
+                        </div>
+                    </article>
+
+                    <article class="education">
+                        <h4>Secundario Completo</h4>
+                        <div class="date">
+                            <strong>Cornelio Saavedra de Monte Grande</strong>
+                        </div>
+                    </article>
+                </section>
+                
+                 <section>
+                    <h3>Cursos y Capacitaciones</h3>
+                     <ul>
+                        <li>Capacitación continua en líneas de productos (Samsung, LG, Philips, etc.).</li>
+                        <li>Seminarios en Técnicas de Venta y Negociación.</li>
+                        <li>Formación en Calidad de Atención al Cliente y Experiencia de Usuario (UX).</li>
+                        <li>Manejo de sistemas de gestión de ventas y facturación (CRM).</li>
+                        <li>Capacitación en análisis y otorgamiento de créditos de consumo.</li>
+                    </ul>
+                </section>
+
+            </main>
+        </div>
+    </main>
+
+    <script>
+        // Espera a que todo el contenido de la página esté cargado
+        document.addEventListener('DOMContentLoaded', (event) => {
+            
+            // 1. Encuentra el botón de descarga por su ID
+            const downloadButton = document.getElementById('download-pdf');
+
+            // 2. Agrega un "escuchador" para el evento 'click'
+            downloadButton.addEventListener('click', () => {
+                
+                // 3. Muestra el diálogo de impresión del navegador
+                // Esta es la forma más limpia y estándar de generar un PDF
+                // desde una página web sin librerías pesadas.
+                // El usuario solo tiene que seleccionar "Guardar como PDF".
+                window.print();
+            });
+        });
+    </script>
+
+</body>
+</html>
